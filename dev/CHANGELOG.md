@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Documented in Appendix 3 that mDNS discovery and `.local` hostnames do not work on a SNAC-configured target, and how to reach the target by IPv4 address instead. Appendix 1 now notes the limitation where it adds the device to NI Hardware Manager.
 
 
+### Changed
+
+* Appendix 3 now includes the NILRT firewalld guide from nilrt-docs (`firewalld/firewalld.rst`, `next` branch commit `539b264`) verbatim, except for one link that it rewrites to the published nilrt-docs page, replacing the generic firewalld discussion. A new "SNAC Changes to the NILRT Firewall" section describes how SNAC differs from it, including how services declared in `/etc/ni/firewall/open.d` are reachable on both the public zone and the WireGuard tunnel under SNAC, and troubleshooting for the new `nilrt-snac verify` firewall checks.
+
+
 ## [3.2.0] - 2026-09-29
 
 Document updates to represent changes that have gone into the SNAC v3.2.0 release (NILRT 11.7, LV 2026Q3).

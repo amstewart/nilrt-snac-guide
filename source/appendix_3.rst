@@ -1,70 +1,78 @@
 
 .. _appendix-3--firewall-configuration:
 
-==================================
 Appendix 3: Firewall Configuration
-==================================
-
-
-.. _appendix-3--introduction:
-
-------------
-Introduction
-------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 NI Linux RT in the SNAC configuration uses firewalld
-(https://firewalld.org/). The most important concepts of firewalld
-configuration are briefly explained here. For more information, see the
-firewalld documents "Concepts"
-(https://firewalld.org/documentation/concepts.html) and "Architecture"
-(https://firewalld.org/documentation/architecture.html).
+(https://firewalld.org/) to filter network traffic. This appendix
+reproduces the NI Linux RT firewalld guide from the nilrt-docs site
+(https://nilrt-docs.ni.com/firewalld/firewalld.html) verbatim, followed
+by :ref:`snac-firewall-changes`, which describes how the SNAC
+configuration changes the NI Linux RT firewall. Where the two differ, the
+SNAC section applies to SNAC systems.
 
-firewalld classifies networks (whether IP address ranges or network
-interfaces) into *zones*, allowing remote hosts to be grouped into
-different levels of trust. The pseudo-zone ``HOST`` represents the local
-host itself; the pseudo-zone ``ANY`` is the complement of ``HOST``. Unclassified
-interfaces and hosts are placed in a default zone.
+.. warning::
 
-Firewall rules are organized into *policies*. Each policy has one or
-more ingress and egress zones. (If no egress zone is defined, ``HOST`` is
-assumed. Likewise, policy definitions can also be added to zone
-definitions, in which case the zone is assumed to be the ingress zone
-and ``HOST`` is the egress zone.) Policies can match on any of its defined
-ingress and egress zones, protocols, and source/destination ports; they
-also define what should be done with a matching packet. Packets will be
-processed by all policies whose ingress and egress zones match its
-source and destination addresses/ports.
+    Under SNAC, the default zone (``public``) is the plain network, not
+    the WireGuard tunnel. The examples in the NI Linux RT guide open
+    services in the default zone, which exposes those services outside
+    the tunnel. To open a service only through the tunnel, refer to
+    :ref:`snac-firewall-opening-additional-services`.
 
-firewalld also allows *services* to be symbolically defined as a set of
-protocols, ports, and destination ports (for e.g. multicast traffic).
-This allows complex service definitions to be referenced by simple
-service names in policy definitions.
-
-The Linux kernel includes two low-level firewall implementations:
-iptables (https://www.netfilter.org/projects/iptables) and nftables
-(https://www.nftables.org/). iptables has been superseded by nftables
-since 2014. Firewalld can be configured to use either iptables or
-nftables. Under NI Linux RT, firewalld is configured to use nftables.
+.. include:: ./nilrt-docs/firewalld.rst
 
 
-.. _how-snac-configures-firewalld:
+.. _snac-firewall-changes:
 
--------------------------------------
-How SNAC configures firewalld
--------------------------------------
+==================================
+SNAC Changes to the NILRT Firewall
+==================================
 
-SNAC configuration (with the nilrt-snac configure command) installs
-firewalld, resets its configuration, and populates a default set of
-rules.
+.. _snac-firewall-enabling-and-resetting:
 
-Zones and policies are configured as follows. The work zone includes
-``wglv0``. All other network interfaces remain at their default zone which
-is public. Firewall rules are always defined separately for outbound and
-inbound traffic. This requires explicitly constructed policies to manage
+Enabling and Resetting the Firewall
+===================================
+
+The NI Linux RT firewall is disabled by default. ``nilrt-snac configure``
+installs firewalld, enables it by setting ``firewall.enabled`` to
+``True`` in the ``SystemSettings`` section of
+``/etc/natinst/share/ni-rt.ini``, and starts it. Do not disable the
+firewall on a SNAC system; ``nilrt-snac verify`` fails if
+``firewall.enabled`` is not ``True`` or if firewalld is not running.
+
+``nilrt-snac configure`` also runs
+``firewall-offline-cmd --reset-to-defaults`` before it applies the SNAC
+rules. This erases all user customizations to the firewall, so you must
+re-apply them yourself after each run. Services declared by NI software
+are restored automatically (refer to
+:ref:`snac-firewall-declared-services`).
+
+
+.. _snac-firewall-zones-and-policies:
+
+SNAC Zones and Policies
+=======================
+
+In addition to zones, firewalld organizes rules into *policies*. Each
+policy has one or more ingress and egress zones. The pseudo-zone
+``HOST`` represents the local host itself; the pseudo-zone ``ANY`` is the
+complement of ``HOST``. A policy matches packets that flow from one of
+its ingress zones to one of its egress zones, and defines what is done
+with them. For more information, refer to the firewalld documents
+"Concepts" (https://firewalld.org/documentation/concepts.html) and
+"Architecture" (https://firewalld.org/documentation/architecture.html).
+
+SNAC adds the WireGuard interface ``wglv0`` to the ``work`` zone. All
+other network interfaces remain in the default zone, ``public``.
+
+SNAC defines firewall rules separately for outbound and inbound
+traffic. This requires explicitly constructed policies to manage
 outbound traffic rules; for symmetry, inbound policies are also created.
 (This is contrary to the typical firewalld practice of adding services
 to zones rather than policies; when added to a zone, the rule is always
-interpreted as inbound.)
+interpreted as inbound.) The SNAC configuration uses the following
+policies:
 
 +------------------+---------------+--------------+
 | Policy name      | Ingress       | Egress       |
@@ -77,17 +85,13 @@ interpreted as inbound.)
 +------------------+---------------+--------------+
 | ``public-out``   | ``HOST``      | ``public``   |
 +------------------+---------------+--------------+
+| ``ni-dropins``   | ``public``,   | ``HOST``     |
+|                  | ``work``      |              |
++------------------+---------------+--------------+
 
-Users with dedicated private networks for e.g. plant operations are
-expected to define their own zones and policies as appropriate for their
-own applications. For instance, EtherCAT traffic over eth1 should happen
-in a separate zone from work or public.
-
-Unmatched traffic is generally rejected, not dropped. The distinction is
-that ``REJECT`` will emit an ICMP error message, but ``DROP`` will emit nothing.
-This is an expedient for efficient system development, and while
-generally following best practices, high-security deployments should
-consider changing the targets for ``public-in`` and ``public-out`` to ``DROP``.
+SNAC creates the ``work-in``, ``work-out``, ``public-in``, and
+``public-out`` policies. The ``ni-dropins`` policy is provided by NI
+Linux RT (the ``ni-firewall-dropins`` package), not by SNAC.
 
 Allowed traffic through the public zone, as controlled by the ``public-in``
 and ``public-out`` policies, generally includes everything necessary for the
@@ -102,67 +106,103 @@ software operations. This includes (but is not limited to) LabVIEW RT,
 LabVIEW VI Server, NI Service Locator, and several other internal
 services.
 
+Unmatched traffic is generally rejected, not dropped. The distinction is
+that ``REJECT`` will emit an ICMP error message, but ``DROP`` will emit nothing.
+This is an expedient for efficient system development, and while
+generally following best practices, high-security deployments should
+consider changing the targets for ``public-in`` and ``public-out`` to ``DROP``.
+
 For more information about the exact nature of the firewall
 configuration installed by nilrt-snac, consult the source code,
 installed at ``/usr/lib/nilrt-snac/nilrt_snac/_configs/_firewall_config.py``
 (also viewable at GitHub `here <https://github.com/ni/nilrt-snac/blob/master/nilrt_snac/_configs/_firewall_config.py>`__).
 
 
-.. _reconfiguring-network-interfaces-in-firewalld:
+.. _snac-firewall-declared-services:
 
----------------------------------------------
-Reconfiguring network interfaces in firewalld
----------------------------------------------
+Services Declared by NI Software
+================================
 
-The following command adds interface eth1 to the work zone, making it as
-trusted as ``wglv0``.
+The NI Linux RT guide above describes how packages declare the services
+they need with marker files in ``/etc/ni/firewall/open.d/``, and how
+``ni-firewall-apply`` opens them in the ``ni-dropins`` policy. Because
+that policy applies to traffic from both the ``public`` and ``work``
+zones, a declared service on a SNAC system is reachable on the network
+directly, not only through the WireGuard tunnel. NI software declares a
+service this way only when that service is suitable for use outside the
+tunnel. NI services that are not declared remain reachable only through
+the tunnel, as allowed by the ``work-in`` policy. As more NI software
+declares its services, more NI services become reachable without the
+tunnel.
 
-.. code-block:: bash
+The resulting inbound behavior on a SNAC system is:
 
-    firewall-cmd --zone=work --add-interface=eth1
++-----------------------------------+-------------------+-------------------+
+| Inbound service                   | Public zone       | Work zone         |
+|                                   |                   | (WireGuard)       |
++===================================+===================+===================+
+| Declared by a marker file         | Allowed           | Allowed           |
++-----------------------------------+-------------------+-------------------+
+| NI service allowed by ``work-in`` | Rejected          | Allowed           |
+| and not declared by a marker file |                   |                   |
++-----------------------------------+-------------------+-------------------+
+| ssh                               | Allowed           | Allowed           |
++-----------------------------------+-------------------+-------------------+
+| Anything else, including ``http`` | Rejected          | Rejected          |
+| and ``https``                     |                   |                   |
++-----------------------------------+-------------------+-------------------+
 
-That command updates the running firewalld configuration, but not the
-permanent configuration. To persist the change, add --permanent:
-
-.. code-block:: bash
-
-    firewall-cmd --permanent --zone=work --add-interface=eth1
-
-Users are free to create their own zones and policies, with the
-following caveat: running ``nilrt-snac --configure`` will run ``firewall-cmd
---reset-to-defaults``, which will erase all user customizations; you must
-re-apply them yourself.
+Do not add services to, or remove services from, the ``ni-dropins``
+policy by hand. ``ni-firewall-apply`` manages its contents, and
+``nilrt-snac configure`` empties it and then runs ``ni-firewall-apply``
+to restore the declared services.
 
 
-.. _reconfiguring-firewalld-for-additional-ni-services:
+.. _snac-firewall-core-services:
 
---------------------------------------------------
-Reconfiguring firewalld for additional NI services
---------------------------------------------------
+Core NI Services
+================
+
+On a system without SNAC, installing ``ni-firewalld-servicedefs`` opens
+the core NI services (``ni-service-locator``, ``ni-mxs``,
+``ni-logos-xt``, ``http``, ``https``, and ``mdns``) in the ``public``
+zone. SNAC removes them from the ``public`` zone. The ``work-in`` policy
+allows ``ni-service-locator``, ``ni-mxs``, ``ni-logos-xt``, and ``mdns``
+through the WireGuard tunnel only; ``http`` and ``https`` remain closed
+on both zones.
+
+Installing or upgrading ``ni-firewalld-servicedefs`` opens the core
+services in the ``public`` zone again, which exposes them outside the
+tunnel. ``nilrt-snac verify`` reports this as an error. Run
+``nilrt-snac configure`` again to remove them.
+
+
+.. _snac-firewall-opening-additional-services:
+
+Opening Additional Services Under SNAC
+======================================
 
 The SNAC configuration only enables a minimal set of NI services across
-the firewall --- primarily what is needed for LabVIEW RT and DAQmx --- and
-only across the work zone. It is anticipated that many users may require
-additional firewall rules additional services for their own
-applications. When possible, we suggest controlling NI services
-symbolically, not through numeric TCP/UDP ports, by referencing the
-firewalld XML service definitions for NI software installed in the
-``ni-firewalld-servicedefs`` package, in
-``meta-nilrt/recipes-ni/ni-firewalld-servicedefs``
-(`link <https://github.com/ni/meta-nilrt/tree/nilrt/master/next/recipes-ni/ni-firewalld-servicedefs>`__).
-This may improve the readability of firewall rules and future-proof
-those rules against future changes.
+the firewall --- primarily what is needed for LabVIEW RT and DAQmx ---
+in addition to the services declared by installed NI software. It is
+anticipated that many users may require additional firewall rules for
+their own applications.
 
-For instance, the command to open incoming traffic to UDP port 2222 in
-the running configuration is:
+To open a service only through the WireGuard tunnel, add it to the
+``work-in`` policy instead of to the default zone. For instance, the
+command to open incoming traffic to UDP port 2222 in the running
+configuration is:
 
 .. code-block:: bash
 
     firewall-cmd --policy=work-in --add-port=2222/udp
 
-However, ``2222/udp`` is ostensibly used by Ethernet/IP Explicit Messaging;
-the following will enable all ports used by that protocol, both ``2222/udp``
-and ``44818/tcp``:
+When possible, use the NI service definitions described in the NI Linux
+RT guide above instead of numeric ports. This may improve the
+readability of firewall rules and future-proof those rules against
+future changes. For instance, ``2222/udp`` is ostensibly used by
+Ethernet/IP Explicit Messaging; the following will enable all ports used
+by that protocol, both ``2222/udp`` and ``44818/tcp``:
 
 .. code-block:: bash
 
@@ -177,11 +217,10 @@ permanent configuration. To persist the change, add ``--permanent``:
     firewall-cmd --permanent --policy=work-in \
         --add-service=ethernet-ip-explicit
 
-See the ``ni-firewalld-servicedefs``
-`source <https://github.com/ni/meta-nilrt/tree/nilrt/master/next/recipes-ni/ni-firewalld-servicedefs>`__
-for a list of currently-defined NI services; or, on a live SNAC target,
-run ``opkg files ni-firewalld-servicedefs``. To see a list of all firewalld
-services, run ``firewall-cmd --get-services`` (warning: long).
+A service declared by a marker file, as described in the NI Linux RT
+guide above, is opened on both the ``public`` and ``work`` zones.
+Declare a service this way only if it is suitable for use outside the
+WireGuard tunnel.
 
 At present, some NI services remain generally incompatible with
 firewalls, typically because their listening ports are dynamically
@@ -195,39 +234,59 @@ can be accomplished with
     firewall-cmd --policy=work-out --set-target=ACCEPT
 
 
-.. _troubleshooting:
+.. _snac-firewall-network-interfaces:
 
----------------
-Troubleshooting
----------------
+Network Interfaces Under SNAC
+=============================
 
-Initial application testing under SNAC may fail because of ports blocked
-by the firewall; knowing when this occurs is vital for efficient
-application testing and triage. firewalld can be configured to write a
-log message for every dropped packet, by setting e.g. ``LogDenied=unicast``
-in ``/etc/firewalld/firewalld.conf``.
+The following command adds interface eth1 to the work zone, making it as
+trusted as ``wglv0``.
 
-.. code-block:: ini
+.. code-block:: bash
 
-    # Add logging rules right before reject and drop rules in the
-    # INPUT, FORWARD and OUTPUT chains for the default rules and
-    # also final reject and drop Rules in zones. Possible values
-    # are: all, unicast, broadcast, multicast and off.
-    # Default: off
-    LogDenied=unicast
+    firewall-cmd --permanent --zone=work --add-interface=eth1
 
-Logged packets will be written to the kernel log and can be browsed via
-dmesg; use ``dmesg -w`` to watch the log in real-time.
+Users with dedicated private networks for e.g. plant operations are
+expected to define their own zones and policies as appropriate for their
+own applications. For instance, EtherCAT traffic over eth1 should happen
+in a separate zone from work or public.
+
+The ``ni-dropins`` policy applies only to the ``public`` and ``work``
+zones. An interface that you move to any other zone, such as ``drop``,
+``block``, or a zone of your own, does not receive the services declared
+by NI software.
 
 
-.. _limitations:
+.. _snac-firewall-verification:
 
------------
-Limitations
------------
+Verifying the SNAC Firewall
+===========================
 
-NI Linux RT has supported the iptables since the 2014 release; but under
-SNAC, iptables is untested and unsupported.
+``nilrt-snac verify`` checks the firewall configuration. In addition to
+the SNAC zones and policies, it can report the following errors:
+
+* An always-on NI service (``ni-service-locator``, ``ni-mxs``,
+  ``ni-logos-xt``, ``http``, ``https``, or ``mdns``) is enabled in the
+  public zone. Run ``nilrt-snac configure`` again to remove it (refer to
+  :ref:`snac-firewall-core-services`).
+* A service declared by a marker file is missing from the ``ni-dropins``
+  policy. This usually means that ``ni-firewall-apply`` failed, for
+  example because a marker file names a service that firewalld does not
+  define. Run ``ni-firewall-apply`` to see the error, correct or remove
+  the marker file, and run ``nilrt-snac verify`` again.
+* The ``ni-dropins`` policy is missing or has been modified. Make sure
+  the ``ni-firewall-dropins`` package is installed, and run
+  ``nilrt-snac configure`` again.
+
+These checks cover both the permanent firewalld configuration and, while
+firewalld is running, the runtime configuration. Each error names the
+configuration it applies to.
+
+
+.. _snac-firewall-limitations:
+
+SNAC Firewall Limitations
+=========================
 
 NI Linux RT does not support filtering by DNS hostnames; hosts can only
 be filtered by IP address.

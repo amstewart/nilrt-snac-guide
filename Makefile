@@ -21,7 +21,8 @@ export SPHINXOPTS ?= --fail-on-warning --keep-going
 # ==============================================================================
 
 NILRT_DOC_REPO = https://github.com/ni/nilrt-docs
-NILRT_DOC_BRANCH_OR_COMMIT ?= 1615e865748379298bd65ceba723aa0d3ff99aa3
+NILRT_DOC_BRANCH_OR_COMMIT ?= 539b26437c4cf30c22f7501fb426c71536310334
+NILRT_DOC_SITE = https://nilrt-docs.ni.com
 
 
 CLAMAV_DOC_PATH = docs/source/clamav/clamav.rst
@@ -40,6 +41,19 @@ $(USBGUARD_DOC_DEST) :
 	@mkdir -p $(downloadedsrcdir)
 	curl -sSL "$(NILRT_DOC_REPO)/raw/$(NILRT_DOC_BRANCH_OR_COMMIT)/$(USBGUARD_DOC_PATH)" -o $(USBGUARD_DOC_DEST)
 	@echo "Downloaded usbguard.rst from branch '$(NILRT_DOC_BRANCH_OR_COMMIT)' to $(USBGUARD_DOC_DEST)"
+
+
+FIREWALLD_DOC_PATH = docs/source/firewalld/firewalld.rst
+FIREWALLD_DOC_DEST = $(downloadedsrcdir)/firewalld.rst
+
+# The upstream :doc: link to the system replication page does not resolve in
+# this guide, so point it at the published nilrt-docs page instead.
+$(FIREWALLD_DOC_DEST) :
+	@mkdir -p $(downloadedsrcdir)
+	curl -fsSL "$(NILRT_DOC_REPO)/raw/$(NILRT_DOC_BRANCH_OR_COMMIT)/$(FIREWALLD_DOC_PATH)" -o $@.tmp
+	sed -e 's|:doc:`\.\./system_replication/system_replication`|`System Replication <$(NILRT_DOC_SITE)/system_replication/system_replication.html>`__|' $@.tmp > $@
+	@rm -f $@.tmp
+	@echo "Downloaded firewalld.rst from branch '$(NILRT_DOC_BRANCH_OR_COMMIT)' to $(FIREWALLD_DOC_DEST)"
 
 
 # Generated Section 3 sources.
@@ -105,5 +119,5 @@ update-nist-data :
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
-% : Makefile $(USBGUARD_DOC_DEST) $(CLAMAV_DOC_DEST) $(SECTION_OUTPUTS)
+% : Makefile $(USBGUARD_DOC_DEST) $(CLAMAV_DOC_DEST) $(FIREWALLD_DOC_DEST) $(SECTION_OUTPUTS)
 	$(SPHINXBUILD) -M $@ "$(srcdir)" "$(builddir)" $(SPHINXOPTS) $(O)
