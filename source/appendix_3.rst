@@ -146,7 +146,9 @@ The resulting inbound behavior on a SNAC system is:
 | NI service allowed by ``work-in`` | Rejected          | Allowed           |
 | and not declared by a marker file |                   |                   |
 +-----------------------------------+-------------------+-------------------+
-| ssh                               | Allowed           | Allowed           |
+| ``ssh`` and ICMP                  | Allowed           | Allowed           |
++-----------------------------------+-------------------+-------------------+
+| ``wireguard``                     | Allowed           | Not applicable    |
 +-----------------------------------+-------------------+-------------------+
 | Anything else, including ``http`` | Rejected          | Rejected          |
 | and ``https``                     |                   |                   |
@@ -244,6 +246,13 @@ trusted as ``wglv0``.
 
 .. code-block:: bash
 
+    firewall-cmd --zone=work --add-interface=eth1
+
+That command updates the running firewalld configuration, but not the
+permanent configuration. To persist the change, add ``--permanent``:
+
+.. code-block:: bash
+
     firewall-cmd --permanent --zone=work --add-interface=eth1
 
 Users with dedicated private networks for e.g. plant operations are
@@ -272,8 +281,9 @@ the SNAC zones and policies, it can report the following errors:
 * A service declared by a marker file is missing from the ``ni-dropins``
   policy. This usually means that ``ni-firewall-apply`` failed, for
   example because a marker file names a service that firewalld does not
-  define. Run ``ni-firewall-apply`` to see the error, correct or remove
-  the marker file, and run ``nilrt-snac verify`` again.
+  define. Run ``ni-firewall-apply`` to see the error, and correct or
+  remove the marker file. Then run ``ni-firewall-apply`` again to apply
+  the change, and run ``nilrt-snac verify`` again.
 * The ``ni-dropins`` policy is missing or has been modified. Make sure
   the ``ni-firewall-dropins`` package is installed, and run
   ``nilrt-snac configure`` again.
