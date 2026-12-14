@@ -178,6 +178,10 @@ services in the ``public`` zone again, which exposes them outside the
 tunnel. ``nilrt-snac verify`` reports this as an error. Run
 ``nilrt-snac configure`` again to remove them.
 
+If installed NI software declares a core service with a marker file, the
+service is opened in the ``ni-dropins`` policy, and is reachable on both
+zones like any other declared service.
+
 
 .. _snac-firewall-opening-additional-services:
 
