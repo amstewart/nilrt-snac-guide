@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 * Documented in Appendix 3 that mDNS discovery and `.local` hostnames do not work on a SNAC-configured target, and how to reach the target by IPv4 address instead. Appendix 1 now notes the limitation where it adds the device to NI Hardware Manager.
+* Appendix 5 now includes the NILRT AIDE file integrity monitoring guide from nilrt-docs (`aide/aide.rst`, `next` branch commit `539b264`) verbatim. A new "AIDE Under SNAC" section describes what `nilrt-snac configure` and `nilrt-snac verify` do for AIDE. Appendix 1 lists the new `aide` module. (#59)
 
 
 ### Changed
