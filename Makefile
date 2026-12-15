@@ -56,6 +56,16 @@ $(FIREWALLD_DOC_DEST) :
 	@echo "Downloaded firewalld.rst from branch '$(NILRT_DOC_BRANCH_OR_COMMIT)' to $(FIREWALLD_DOC_DEST)"
 
 
+AIDE_DOC_PATH = docs/source/aide/aide.rst
+AIDE_DOC_DEST = $(downloadedsrcdir)/aide.rst
+
+$(AIDE_DOC_DEST) :
+	@mkdir -p $(downloadedsrcdir)
+	curl -fsSL "$(NILRT_DOC_REPO)/raw/$(NILRT_DOC_BRANCH_OR_COMMIT)/$(AIDE_DOC_PATH)" -o $@.tmp
+	@mv -f $@.tmp $@
+	@echo "Downloaded aide.rst from branch '$(NILRT_DOC_BRANCH_OR_COMMIT)' to $(AIDE_DOC_DEST)"
+
+
 # Generated Section 3 sources.
 SECTION_FAMILIES = 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 SECTION_OUTPUTS = $(addprefix $(generateddir)/section_3_,$(addsuffix .rst,$(SECTION_FAMILIES))) \
@@ -119,5 +129,5 @@ update-nist-data :
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
-% : Makefile $(USBGUARD_DOC_DEST) $(CLAMAV_DOC_DEST) $(FIREWALLD_DOC_DEST) $(SECTION_OUTPUTS)
+% : Makefile $(USBGUARD_DOC_DEST) $(CLAMAV_DOC_DEST) $(FIREWALLD_DOC_DEST) $(AIDE_DOC_DEST) $(SECTION_OUTPUTS)
 	$(SPHINXBUILD) -M $@ "$(srcdir)" "$(builddir)" $(SPHINXOPTS) $(O)

@@ -438,6 +438,8 @@ After editing ``/etc/snac/snac.conf``, re-run the tool to apply or check the sel
      - USBGuard device control (verification only)
    * - clamav
      - ClamAV antivirus scanning (verification only)
+   * - aide
+     - AIDE file integrity monitoring
 
 .. _run-the-nilrt-snac-configuration-tool:
 
