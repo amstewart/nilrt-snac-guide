@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-* Appendix 3 now states that SNAC blocks unencrypted HTTP in both directions, and that opkg must reach its package feeds over HTTPS.
+* Appendixes 1 and 3 now state that SNAC blocks unencrypted HTTP in both directions, and that opkg must reach its package feeds over HTTPS.
 * Appendix 3 now includes the NILRT firewalld guide from nilrt-docs (`firewalld/firewalld.rst`, `next` branch commit `539b264`) verbatim, except for one link that it rewrites to the published nilrt-docs page, replacing the generic firewalld discussion. A new "SNAC Changes to the NILRT Firewall" section describes how SNAC differs from it, including how services declared in `/etc/ni/firewall/open.d` are reachable on both the public zone and the WireGuard tunnel under SNAC, and troubleshooting for the new `nilrt-snac verify` firewall checks.
 
 
