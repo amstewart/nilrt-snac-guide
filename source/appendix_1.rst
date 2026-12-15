@@ -43,8 +43,9 @@ While in the SNAC configuration, software installation to the NILRT system is on
 The SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
 Offline feeds that NIHM serves through its SSH connection to the device are not affected.
 
-**Web Traffic.** The SNAC firewall rejects HTTP and HTTPS traffic to the NILRT device, and blocks outbound HTTP from it.
-Refer to :ref:`appendix-3--firewall-configuration`.
+**Web Traffic.** By default, the SNAC firewall rejects HTTP and HTTPS traffic to the NILRT device, and blocks outbound HTTP from it.
+Installed NI software can open HTTP or HTTPS to the device by declaring the service.
+Refer to :ref:`appendix-3--firewall-configuration` and :ref:`snac-firewall-declared-services`.
 
 **Connected Machines.** If your application design includes a
 network-connected Windows or Linux system that receives data from the

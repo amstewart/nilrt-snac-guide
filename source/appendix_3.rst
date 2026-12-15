@@ -100,8 +100,10 @@ managed through secured facilities. For inbound traffic, this includes
 ssh, ICMP, and WireGuard. For outbound traffic, this includes DHCP,
 ICMP, HTTPS (for opkg), WireGuard, DNS, and NTP.
 
-SNAC blocks unencrypted HTTP (port 80) in both directions. Inbound HTTP
-to the device is rejected on both zones, and neither the ``public-out``
+SNAC blocks unencrypted HTTP (port 80) in both directions by default.
+Inbound HTTP to the device is rejected on both zones, unless installed
+NI software declares the ``http`` service (see
+:ref:`snac-firewall-declared-services`). Neither the ``public-out``
 nor the ``work-out`` policy allows outbound HTTP. opkg must therefore
 reach package feeds on other hosts over HTTPS. A feed configured with
 an ``http://`` URL that points at another host fails under SNAC.
