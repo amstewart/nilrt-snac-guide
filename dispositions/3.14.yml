@@ -14,9 +14,11 @@
   - NI monitors major security alert systems and reacts to relevant alerts. Notifications that are relevant to NILRT will be published through the security update system.
   - NI announces security updates and publishes updates to `ni.com/security <https://ni.com/security>`__. The system owner is responsible to enroll in the security notification system at that site and to enroll in public notification systems for monitoring.
 3.14.6:
-  status: not_applicable
+  status: end_user
   disposition:
-  - System monitoring should happen at the system level and is the responsibility of the system owner.
+  - NILRT includes the AIDE (Advanced Intrusion Detection Environment) file integrity monitor, which can detect intrusions. AIDE checks the system binaries, libraries, kernel modules, and configuration files against a baseline daily by default, and logs any added, removed, or changed files to the system log. ``nilrt-snac verify`` checks that AIDE is installed and that its check is scheduled. For details on administering AIDE, refer to :ref:`Appendix 5 <appendix-5-aide>`.
+  - The system owner is responsible for reviewing AIDE's results, for investigating unexpected changes, and for rebuilding the AIDE baseline after intentional changes to the system.
+  - The system owner is responsible for monitoring the system for other indicators of attack and unauthorized use, and for monitoring inbound and outbound communications traffic. This monitoring should happen at the system level.
 3.14.8:
   status: not_applicable
   disposition:
