@@ -98,7 +98,13 @@ and ``public-out`` policies, generally includes everything necessary for the
 RT target to configure itself on the local network and to let it be
 managed through secured facilities. For inbound traffic, this includes
 ssh, ICMP, and WireGuard. For outbound traffic, this includes DHCP,
-ICMP, HTTP (for opkg), WireGuard, DNS, and NTP.
+ICMP, HTTPS (for opkg), WireGuard, DNS, and NTP.
+
+SNAC blocks unencrypted HTTP (port 80) in both directions. Inbound HTTP
+to the device is rejected on both zones, and neither the ``public-out``
+nor the ``work-out`` policy allows outbound HTTP. opkg must therefore
+reach its package feeds over HTTPS. A feed configured with an
+``http://`` URL fails under SNAC.
 
 Allowed traffic through the work zone, as controlled by the ``work-in`` and
 ``work-out`` policies, generally includes protocols necessary for NI
