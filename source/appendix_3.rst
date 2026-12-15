@@ -103,8 +103,15 @@ ICMP, HTTPS (for opkg), WireGuard, DNS, and NTP.
 SNAC blocks unencrypted HTTP (port 80) in both directions. Inbound HTTP
 to the device is rejected on both zones, and neither the ``public-out``
 nor the ``work-out`` policy allows outbound HTTP. opkg must therefore
-reach its package feeds over HTTPS. A feed configured with an
-``http://`` URL fails under SNAC.
+reach package feeds on other hosts over HTTPS. A feed configured with
+an ``http://`` URL that points at another host fails under SNAC.
+
+Traffic that stays on the device is not filtered. For example, NI
+Hardware Manager serves offline feeds through an SSH reverse tunnel: it
+points the device's feeds at ``http://127.0.0.1:<port>``, and sshd on the
+device forwards those requests to the Windows host over the SSH
+connection. The only network traffic is inbound ssh, which SNAC allows,
+so these feeds keep working under SNAC.
 
 Allowed traffic through the work zone, as controlled by the ``work-in`` and
 ``work-out`` policies, generally includes protocols necessary for NI

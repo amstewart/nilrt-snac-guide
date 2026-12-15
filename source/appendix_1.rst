@@ -40,7 +40,8 @@ While in the SNAC configuration, software installation to the NILRT system is on
 #. the `NI Linux Real-Time Offline Feed <https://knowledge.ni.com/KnowledgeArticleDetails?id=kA03q000000YGDsCAO>`__.
 #. software sources that have been validated-by and which are controlled by the system Integrator.
 
-The SNAC firewall blocks outbound HTTP, so network package feeds must be served over HTTPS.
+The SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
+Offline feeds that NIHM serves through its SSH connection to the device are not affected.
 
 **Web Traffic.** The SNAC firewall rejects HTTP and HTTPS traffic to the NILRT device, and blocks outbound HTTP from it.
 Refer to :ref:`appendix-3--firewall-configuration`.
@@ -294,8 +295,9 @@ To configure NILRT as a SNAC device, some of the following steps require that th
 
 When deploying a system on an isolated network, the `Offline Feeds Installer <https://www.ni.com/en/support/downloads/software-products/download.ni-linux-real-time-offline-installation-support.html>`__ utility can be used to setup a bespoke feed server on a Windows host on the same isolated network.
 
-The device must reach its package feeds over HTTPS.
-The SNAC firewall blocks outbound HTTP, so feeds configured with ``http://`` URLs fail once the firewall is configured.
+The SNAC firewall blocks outbound HTTP, so a feed on another host must be served over HTTPS.
+A feed configured with an ``http://`` URL that points at another host fails once the firewall is configured.
+NIHM serves offline feeds to the device through its SSH connection to the device, which SNAC allows, so those feeds are not affected.
 
 
 .. _deploy-the-latest-firmware-and-nilrt-base-system-image-to-the-nilrt-system:
