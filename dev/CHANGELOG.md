@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * NIST control disposition 3.13.8 "Transmission and Storage Confidentiality" now says that the SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
 * NIST control disposition 3.13.15 "Session Authenticity" now says that services declared by installed NI software are reachable outside the WireGuard tunnel, and that their session authenticity depends on their own protocols.
 * NIST control disposition 3.14.1 "Flaw Remediation" now tells system owners to run `nilrt-snac verify` after installing updates, and to re-run `nilrt-snac configure` if upgrading `ni-firewalld-servicedefs` reopened core NI services. It also notes that a new major version of NI Linux RT requires a matching `nilrt-snac` release.
+* NIST control disposition 3.3.4 "Response to Audit Logging Process Failures" now says that `nilrt-snac configure` sets the audit e-mail address from `--audit-email` and keeps a valid existing one. It also names the `auditd.conf` settings that choose auditd's response to logging failures, instead of `audit.rules`.
 
 
 ## [3.2.0] - 2026-09-29

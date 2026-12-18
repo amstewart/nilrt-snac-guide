@@ -13,7 +13,7 @@
 3.3.4:
   status: end_user
   disposition:
-  - System owners can configure auditd to send an email when there is a logging failure by setting ``action_mail_acct`` in ``/etc/audit/auditd.conf`` to a valid e-mail address and defining which alerts to send e-mails for in the audit.rules. User must define the response policy to these alerts.
+  - '``nilrt-snac configure`` sets ``action_mail_acct`` in ``/etc/audit/auditd.conf`` to the e-mail address given with its ``--audit-email`` option, or keeps a valid address that is already set there. System owners can configure how auditd responds to a logging failure, such as by sending an e-mail to that address, with the ``space_left_action``, ``admin_space_left_action``, ``disk_full_action``, and ``disk_error_action`` settings in the same file. User must define the response policy to these alerts.'
 3.3.5:
   status: not_applicable
   disposition:
