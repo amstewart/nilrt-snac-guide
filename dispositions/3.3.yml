@@ -30,3 +30,4 @@
   status: implemented
   disposition:
   - The NILRT SNAC configuration restricts write access to system logs to System Maintainers (via the ``root`` account), and System Auditors via membership in the ``adm`` group.
+  - NILRT includes the AIDE file integrity monitor, which ``nilrt-snac verify`` checks is installed and scheduled. AIDE checks the system binaries and configuration files against a baseline daily, including the audit tools and the audit and logging configuration, and logs any changes (see :ref:`Appendix 5 <appendix-5-aide>`).
