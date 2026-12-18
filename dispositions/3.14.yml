@@ -4,6 +4,7 @@
   - System owners can report any system flaws related to NILRT to NI by emailing ``security@ni.com``.
   - NI tests NILRT prior to release to customers. System owners are responsible to test updates to NILRT components on the deployed system prior to installation of updates, as some local configuration settings may have unintended effects.
   - NI announces security updates and publishes updates to `ni.com/security <https://ni.com/security>`__. The system owner is encouraged to enroll in the security notification system at that site. The system owner is responsible to evaluate and install security updates in a timely manner.
+  - After installing updates, run ``nilrt-snac verify`` to check that the system is still in the SNAC configuration. Installing or upgrading ``ni-firewalld-servicedefs`` reopens core NI services on the plain network, which ``verify`` reports; re-run ``nilrt-snac configure`` to close them. ``nilrt-snac`` refuses to run on a major version of NI Linux RT that it does not support, so an upgrade to a new major version requires a matching ``nilrt-snac`` release.
 3.14.2:
   status: end_user
   disposition:
