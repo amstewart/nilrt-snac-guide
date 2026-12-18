@@ -16,6 +16,7 @@
   status: end_user
   disposition:
   - CUI in transit can be secured in LabVIEW over the TLS, SFTP, SSH, and WebDAV+HTTPS protocols without additional software installation. Non-LabVIEW applications should use TLS or DTLS.
+  - The SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
   - CUI in storage should either be stored in encrypted forms and only decrypted into memory using the included ``gnupg`` and ``openssl`` utilities, or stored in a block-encrypted partition or   | removable storage device. For more information about how to setup an encrypted data partition, see the :ref:`Non-Runtime Partition Encryption<non-runtime-partition-encryption>` section in Appendix 1.
 3.13.9:
   status: implemented
