@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Appendix 3 now includes the NILRT firewalld guide from nilrt-docs (`firewalld/firewalld.rst`, `next` branch commit `539b264`) verbatim, except for one link that it rewrites to the published nilrt-docs page, replacing the generic firewalld discussion. A new "SNAC Changes to the NILRT Firewall" section describes how SNAC differs from it, including how services declared in `/etc/ni/firewall/open.d` are reachable on both the public zone and the WireGuard tunnel under SNAC, and troubleshooting for the new `nilrt-snac verify` firewall checks.
 * NIST control disposition 3.1.1 "Account Management" no longer says that SNAC implements the PAM authentication scheme. NILRT 27.0 uses PAM by default, and nilrt-snac 4.0.0 removed the `niauth` module; SNAC adds the PAM faillock and pwquality modules.
 * NIST control disposition 3.13.6 "Network Communications – Deny by Default – Allow by Exception" now describes the nilrt-snac 4.0.0 firewall: outbound HTTP is blocked, services declared by installed NI software are open outside the WireGuard tunnel, and upgrading `ni-firewalld-servicedefs` reopens core NI services until `nilrt-snac configure` runs again.
+* NIST control disposition 3.14.2 "Malicious Code Protection" now says that ClamAV comes from the NILRT package feeds and that SNAC does not install it. `nilrt-snac verify` checks ClamAV only when it is installed, and the system owner installs it and keeps its signatures up to date.
 
 
 ## [3.2.0] - 2026-09-29

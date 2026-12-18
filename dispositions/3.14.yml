@@ -7,7 +7,7 @@
 3.14.2:
   status: end_user
   disposition:
-  - NILRT provides ClamAV as the malicious code scanning solution. It is the responsibility of the system owner to configure and use ClamAV to scan for malicious code. For details on configuring and using ClamAV, refer to the :ref:`Appendix 5 <appendix-5>`.
+  - NILRT provides ClamAV in its package feeds as the malicious code scanning solution. SNAC does not install ClamAV; when ClamAV is installed, ``nilrt-snac verify`` checks its configuration and that its virus signature files are present. It is the responsibility of the system owner to install, configure, and use ClamAV to scan for malicious code, and to keep its signatures up to date. For details on configuring and using ClamAV, refer to the :ref:`Appendix 5 <appendix-5>`.
 3.14.3:
   status: end_user
   disposition:
