@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Updated NIST control disposition 3.12.3 "Continuous Monitoring" from not applicable to user-implemented. NILRT provides monitoring data through AIDE, `auditd` and `syslog-ng`, and `nilrt-snac verify` checks the SNAC configuration.
 * Appendix 1 no longer says that SNAC uninstalls the legacy credentials database (NIAuth). NILRT 27.0 uses PAM by default, and the Access Control section now describes the PAM hardening that SNAC adds.
 * Appendix 4 no longer says that SNAC uninstalls NIAuth. NILRT 27.0 does not integrate NIAuth with PAM, and SNAC blocks `ni-auth` versions before 27.1.0.
+* The supported software list in Appendix 1 now requires NI Linux RT 27.0 or a later release of NI Linux RT 12.x, which `nilrt-snac` 4.0.0 requires.
 
 
 ## [3.2.0] - 2026-09-29

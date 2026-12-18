@@ -4,7 +4,7 @@ Supported Software
 
 The following NI software products have been explicitly tested and verified to work in the SNAC configuration.
 
-- NI Linux RT Base System Image 2025.3 and later
+- NI Linux RT 27.0 and later releases of NI Linux RT 12.x, including both the Firmware (Safemode) image and the Runmode Base System Image. A later major version of NI Linux RT requires a matching nilrt-snac release.
 - NI LabVIEW Real-Time 2022 and later
 - NI-DAQmx
 - NI-DCPower
