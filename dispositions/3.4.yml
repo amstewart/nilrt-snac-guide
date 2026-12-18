@@ -24,6 +24,7 @@
   disposition:
   - NILRT + SNAC defines the minimal set of services necessary for system operation
   - NI publishes a list of ports used by its drivers and protocols ("`Configuring Software and Hardware Firewalls to Support NI Products <https://www.ni.com/en/support/security/configuring-software-and-hardware- firewalls-to-support-national-.html>`__"), system owners can configure the system firewall to let through the ports/traffic needed for specific applications.
+  - Under SNAC, services declared by installed NI software in ``/etc/ni/firewall/open.d`` are reachable outside the WireGuard tunnel. System owners should review them along with the other enabled services (see :ref:`snac-firewall-declared-services`).
 3.4.8:
   status: end_user
   disposition:

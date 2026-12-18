@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * NIST control disposition 3.13.6 "Network Communications – Deny by Default – Allow by Exception" now describes the nilrt-snac 4.0.0 firewall: outbound HTTP is blocked, services declared by installed NI software are open outside the WireGuard tunnel, and upgrading `ni-firewalld-servicedefs` reopens core NI services until `nilrt-snac configure` runs again.
 * NIST control disposition 3.14.2 "Malicious Code Protection" now says that ClamAV comes from the NILRT package feeds and that SNAC does not install it. `nilrt-snac verify` checks ClamAV only when it is installed, and the system owner installs it and keeps its signatures up to date.
 * NIST control disposition 3.4.8 "Authorized Software – Allow by Exception" now credits the `nilrt-snac-conflicts` package, which nilrt-snac 4.0.0 installs and verifies, and says that package feeds on other hosts must be served over HTTPS.
+* NIST control disposition 3.4.6 "Least Functionality" now says that services declared by installed NI software are reachable outside the WireGuard tunnel under SNAC, and that system owners should review them.
 
 
 ## [3.2.0] - 2026-09-29
