@@ -11,6 +11,7 @@
   status: not_applicable
   disposition:
   - Secure configuration management is responsibility of the system owner.
+  - To monitor configuration changes, system owners can use ``nilrt-snac verify``, which reports where the system no longer matches the SNAC configuration, and the AIDE file integrity monitor, which reports changes to system files that were made outside of ``opkg`` (see :ref:`Appendix 5 <appendix-5-aide>`).
 3.4.4:
   status: not_applicable
   disposition:
