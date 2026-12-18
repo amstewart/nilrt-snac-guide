@@ -92,12 +92,13 @@ This section describes the major differences between the factory NILRT configura
 Access Control
 ~~~~~~~~~~~~~~
 
-The NILRT SNAC configuration substantially changes the system account
-management framework from the default NILRT configuration. The legacy
-credentials database that coordinates accounts between Safemode and
-Runmode, and brokers authorization for some NI network services, is
-de-installed and replaced with a PAM-based authentication scheme using
-standard Linux tools. As a consequence of this reconfiguration:
+NILRT 27.0 and later authenticate users through the standard Linux
+Pluggable Authentication Modules (PAM) framework, with or without SNAC.
+NILRT no longer integrates the legacy credentials database (NIAuth) with
+PAM, so SNAC no longer removes it. SNAC hardens the PAM configuration
+instead: it locks accounts after repeated failed logins (PAM faillock),
+enforces password quality and history (PAM pwquality), and makes
+``sudo`` ask for the password every time. As a result:
 
 -  System Administrators will find the NILRT system to be generally more
    similar to other Linux desktop distributions - aiding the design of
