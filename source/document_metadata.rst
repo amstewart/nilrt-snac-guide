@@ -51,3 +51,6 @@ Document Metadata
     * - 09/29/2026
       - 3.2.0
       - Updated for SNAC v3.2.0 Release.
+    * - 12/18/2026
+      - 4.0.0
+      - Updated for SNAC v4.0.0 Release.

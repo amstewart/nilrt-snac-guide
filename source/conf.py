@@ -9,7 +9,7 @@
 project = 'NI Linux RT SNAC Configuration Guide'
 author = r'Emerson T\&M'
 copyright = f'2024-%Y, {author}'
-version = '3.2.0'
+version = '4.0.0'
 release = version  # release does not need a patch number for documentation
 nist_rev = '3'  # NIST SP 800-171 Revision number
 
