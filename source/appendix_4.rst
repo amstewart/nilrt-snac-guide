@@ -73,7 +73,10 @@ configuration and a working WireGuard connection.
 | Web Based            |                   |                           |
 | Configuration        |                   |                           |
 +----------------------+-------------------+---------------------------+
-| NIAuth               | Disabled          | Uninstalled               |
+| NIAuth               | Not used          | NILRT 27.0 does not       |
+|                      |                   | integrate NIAuth with     |
+|                      |                   | PAM; SNAC blocks ni-auth  |
+|                      |                   | versions before 27.1.0.   |
 +----------------------+-------------------+---------------------------+
 | LabVIEW Web Services | Disabled          | Required functionality    |
 |                      |                   | uninstalled               |

@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * NIST control disposition 3.4.3 "Configuration Change Control" now points system owners to `nilrt-snac verify` and the AIDE file integrity monitor for monitoring configuration changes.
 * Updated NIST control disposition 3.12.3 "Continuous Monitoring" from not applicable to user-implemented. NILRT provides monitoring data through AIDE, `auditd` and `syslog-ng`, and `nilrt-snac verify` checks the SNAC configuration.
 * Appendix 1 no longer says that SNAC uninstalls the legacy credentials database (NIAuth). NILRT 27.0 uses PAM by default, and the Access Control section now describes the PAM hardening that SNAC adds.
+* Appendix 4 no longer says that SNAC uninstalls NIAuth. NILRT 27.0 does not integrate NIAuth with PAM, and SNAC blocks `ni-auth` versions before 27.1.0.
 
 
 ## [3.2.0] - 2026-09-29
