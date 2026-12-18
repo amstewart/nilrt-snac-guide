@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Documented in Appendix 3 that mDNS discovery and `.local` hostnames do not work on a SNAC-configured target, and how to reach the target by IPv4 address instead. Appendix 1 now notes the limitation where it adds the device to NI Hardware Manager.
 * Appendix 5 now includes the NILRT AIDE file integrity monitoring guide from nilrt-docs (`aide/aide.rst`, `next` branch commit `539b264`) verbatim. A new "AIDE Under SNAC" section describes what `nilrt-snac configure` and `nilrt-snac verify` do for AIDE. Appendix 1 lists the new `aide` module. (#59)
 * Appendix 1 lists the `conflicts` module, which installs the `nilrt-snac-conflicts` package to keep opkg from installing packages that SNAC forbids.
+* Appendix 1 tells users upgrading from an earlier `nilrt-snac` to remove any `niauth` line from `/etc/snac/snac.conf`, because `nilrt-snac` 4.0.0 removed that module and fails on unknown module names.
 
 
 ### Changed

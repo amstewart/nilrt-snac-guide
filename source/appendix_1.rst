@@ -444,6 +444,11 @@ After editing ``/etc/snac/snac.conf``, re-run the tool to apply or check the sel
    * - aide
      - AIDE file integrity monitoring
 
+``nilrt-snac`` 4.0.0 removed the ``niauth`` module. If ``/etc/snac/snac.conf``
+has a ``niauth`` line from an earlier version, remove it:
+``nilrt-snac configure`` and ``nilrt-snac verify`` fail on an unknown
+module name.
+
 .. _run-the-nilrt-snac-configuration-tool:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
