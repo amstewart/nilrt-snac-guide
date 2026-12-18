@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * NIST control disposition 3.4.8 "Authorized Software – Allow by Exception" now credits the `nilrt-snac-conflicts` package, which nilrt-snac 4.0.0 installs and verifies, and says that package feeds on other hosts must be served over HTTPS.
 * NIST control disposition 3.4.6 "Least Functionality" now says that services declared by installed NI software are reachable outside the WireGuard tunnel under SNAC, and that system owners should review them.
 * NIST control disposition 3.13.8 "Transmission and Storage Confidentiality" now says that the SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
+* NIST control disposition 3.13.15 "Session Authenticity" now says that services declared by installed NI software are reachable outside the WireGuard tunnel, and that their session authenticity depends on their own protocols.
 
 
 ## [3.2.0] - 2026-09-29

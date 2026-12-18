@@ -45,3 +45,4 @@
   disposition:
   - The authenticity of NILRT configuration session is protected by SSH.
   - LabVIEW communications should be protected by transmitting to and from the NILRT system using the encrypted Wireguard tunnel.
+  - Under SNAC, services declared by installed NI software in ``/etc/ni/firewall/open.d`` are also reachable outside the tunnel. The authenticity of their sessions depends on each service's own protocol (see :ref:`snac-firewall-declared-services`).
