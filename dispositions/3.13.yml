@@ -10,7 +10,8 @@
 3.13.6:
   status: implemented
   disposition:
-  - Network communications to and from the NILRT+SNAC system are controlled by the ``firewalld`` firewall daemon. By default, all communications which are not strictly necessary for system configuration and administration or which are legitimate NI software communications, are denied. Runtime reconfiguration of firewalld by system administrators is possible using the ``firewall-cmd`` utility.
+  - Network communications to and from the NILRT+SNAC system are controlled by the ``firewalld`` firewall daemon, which ``nilrt-snac configure`` enables and resets to the SNAC rules. By default, inbound and outbound communications are denied, except those necessary for system configuration and administration and legitimate NI software communications. Legacy NI services are allowed only through the WireGuard tunnel, and outbound HTTP is blocked. :ref:`Appendix 3 <snac-firewall-zones-and-policies>` lists the exceptions. Runtime reconfiguration of firewalld by system administrators is possible using the ``firewall-cmd`` utility; re-running ``nilrt-snac configure`` discards such changes.
+  - Installed NI software can declare the inbound services that it needs in ``/etc/ni/firewall/open.d``. SNAC opens these services on both the plain network and the WireGuard tunnel (see :ref:`snac-firewall-declared-services`); system owners should review them. Installing or upgrading ``ni-firewalld-servicedefs`` reopens core NI services on the plain network; ``nilrt-snac verify`` reports this, and re-running ``nilrt-snac configure`` closes them again (see :ref:`snac-firewall-core-services`).
 3.13.8:
   status: end_user
   disposition:
