@@ -407,6 +407,8 @@ After editing ``/etc/snac/snac.conf``, re-run the tool to apply or check the sel
      - NTP time synchronization
    * - opkg
      - OPKG package manager
+   * - conflicts
+     - Block forbidden packages (nilrt-snac-conflicts)
    * - wireguard
      - WireGuard VPN
    * - cryptsetup
