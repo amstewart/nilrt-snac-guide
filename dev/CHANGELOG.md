@@ -39,6 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * The supported software list in Appendix 1 now requires NI Linux RT 27.0 or a later release of NI Linux RT 12.x, which `nilrt-snac` 4.0.0 requires.
 
 
+### Security
+
+* On targets configured with `nilrt-snac -v configure` by nilrt-snac 3.1.0 through 3.2.0, the `/var/log/nilrt-snac` logs contain the WireGuard private key, and the `adm` group can read them; replace the `wglv0` key pair on those targets, and remove or restrict the logs. nilrt-snac 4.0.0 no longer logs the key (ni/nilrt-snac#119).
+
+
 ## [3.2.0] - 2026-09-29
 
 Document updates to represent changes that have gone into the SNAC v3.2.0 release (NILRT 11.7, LV 2026Q3).
