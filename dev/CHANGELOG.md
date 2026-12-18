@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * NIST control disposition 3.1.1 "Account Management" no longer says that SNAC implements the PAM authentication scheme. NILRT 27.0 uses PAM by default, and nilrt-snac 4.0.0 removed the `niauth` module; SNAC adds the PAM faillock and pwquality modules.
 * NIST control disposition 3.13.6 "Network Communications – Deny by Default – Allow by Exception" now describes the nilrt-snac 4.0.0 firewall: outbound HTTP is blocked, services declared by installed NI software are open outside the WireGuard tunnel, and upgrading `ni-firewalld-servicedefs` reopens core NI services until `nilrt-snac configure` runs again.
 * NIST control disposition 3.14.2 "Malicious Code Protection" now says that ClamAV comes from the NILRT package feeds and that SNAC does not install it. `nilrt-snac verify` checks ClamAV only when it is installed, and the system owner installs it and keeps its signatures up to date.
+* NIST control disposition 3.4.8 "Authorized Software – Allow by Exception" now credits the `nilrt-snac-conflicts` package, which nilrt-snac 4.0.0 installs and verifies, and says that package feeds on other hosts must be served over HTTPS.
 
 
 ## [3.2.0] - 2026-09-29

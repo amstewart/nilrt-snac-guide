@@ -28,6 +28,7 @@
   status: end_user
   disposition:
   - NI Linux RT only allows package installation by superusers. Package installations are restricted to the NILRT feed, but additional packages can be installed by the user by building code packages within the NILRT environment.
+  - SNAC installs the ``nilrt-snac-conflicts`` package, which keeps ``opkg`` from installing packages that SNAC forbids, and ``nilrt-snac verify`` fails if it is not installed. The SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
 3.4.10:
   status: implemented
   disposition:
