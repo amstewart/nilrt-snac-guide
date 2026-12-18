@@ -7,9 +7,10 @@
   disposition:
   - The system owner is responsible to create a POAM for the system based on the security assessment.
 3.12.3:
-  status: not_applicable
+  status: end_user
   disposition:
   - The system owner is responsible to establish and manage a continuous monitoring process for the system.
+  - NILRT provides data for the ongoing monitoring of each device. The AIDE file integrity monitor checks system files against a baseline daily (see :ref:`Appendix 5 <appendix-5-aide>`), ``auditd`` and ``syslog-ng`` record system events, and ``nilrt-snac verify`` checks that the device is still in the SNAC configuration.
 3.12.5:
   status: not_applicable
   disposition:

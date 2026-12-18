@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * NIST control disposition 3.3.4 "Response to Audit Logging Process Failures" now says that `nilrt-snac configure` sets the audit e-mail address from `--audit-email` and keeps a valid existing one. It also names the `auditd.conf` settings that choose auditd's response to logging failures, instead of `audit.rules`.
 * NIST control disposition 3.3.8 "Protection of Audit Information" now credits the AIDE file integrity monitor, whose daily check covers the audit tools and the audit and logging configuration.
 * NIST control disposition 3.4.3 "Configuration Change Control" now points system owners to `nilrt-snac verify` and the AIDE file integrity monitor for monitoring configuration changes.
+* Updated NIST control disposition 3.12.3 "Continuous Monitoring" from not applicable to user-implemented. NILRT provides monitoring data through AIDE, `auditd` and `syslog-ng`, and `nilrt-snac verify` checks the SNAC configuration.
 
 
 ## [3.2.0] - 2026-09-29
